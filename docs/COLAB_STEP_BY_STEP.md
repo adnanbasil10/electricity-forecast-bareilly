@@ -107,9 +107,8 @@ The notebook will show progress for each step:
 ## 🎯 Expected Results
 
 ### Performance Metrics:
-- **Ridge Regression MAE**: ~40-60 kWh
-- **Baseline MAE**: ~70-90 kWh
-- **Improvement**: 30-40% over baseline
+- Saved notebook run on the Kaggle data (31 Oct 2021): Ridge MAE 0.65 kWh, Seasonal Naive MAE 0.91 kWh
+- Values differ with the dataset and date range. See the evaluation notes in the main README.
 
 ### Output Files:
 1. **`forecast_T_plus_24.csv`** - 24-hour predictions

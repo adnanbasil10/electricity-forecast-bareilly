@@ -5,7 +5,7 @@
 ### Method 1: Direct Upload (Easiest)
 
 #### Step 1: Download Dataset Locally
-1. **Go to Kaggle**: https://www.kaggle.com/datasets/smart-meter-data-mathura-bareilly
+1. **Go to Kaggle**: https://www.kaggle.com/datasets/jehanbhathena/smart-meter-data-mathura-and-bareilly
 2. **Click "Download"** button
 3. **Extract the ZIP file** on your computer
 4. **Find the CSV file** (usually named something like `smart_meter_data.csv`)
@@ -53,10 +53,10 @@ files.upload()  # Upload kaggle.json
 !chmod 600 ~/.kaggle/kaggle.json
 
 # Download the dataset
-!kaggle datasets download -d smart-meter-data-mathura-bareilly
+!kaggle datasets download -d jehanbhathena/smart-meter-data-mathura-and-bareilly
 
 # Extract the ZIP file
-!unzip smart-meter-data-mathura-bareilly.zip
+!unzip smart-meter-data-mathura-and-bareilly.zip
 
 # List files to see what was downloaded
 !ls -la
@@ -102,6 +102,8 @@ timestamp,City,consumption_kwh
 - **`timestamp`**: 3-minute intervals
 - **`City`**: "Bareilly" or "Mathura"
 - **`consumption_kwh`**: Electricity consumption in kWh
+
+The Kaggle file used in the saved notebook run has different names: `x_Timestamp`, `t_kWh`, `z_Avg Voltage (Volt)`, `z_Avg Current (Amp)`, `y_Freq (Hz)` and `meter`. It has no `City` column. The notebook then uses the first column as the timestamp and the first numeric column (`t_kWh`) as consumption. The validation snippets below assume the names listed above, so rename the columns first.
 
 ---
 
@@ -204,8 +206,8 @@ print(f"Missing values: {missing_count}")
 
 if missing_count > 0:
     # Forward fill, then backfill
-    df_bareilly['consumption_kwh'] = df_bareilly['consumption_kwh'].fillna(method='ffill')
-    df_bareilly['consumption_kwh'] = df_bareilly['consumption_kwh'].fillna(method='bfill')
+    df_bareilly['consumption_kwh'] = df_bareilly['consumption_kwh'].ffill()
+    df_bareilly['consumption_kwh'] = df_bareilly['consumption_kwh'].bfill()
     print("✅ Missing values handled")
 ```
 
@@ -231,8 +233,8 @@ print(f"📊 Clipped {outliers} outliers")
 df_bareilly = df_bareilly.set_index('timestamp')
 
 # Resample to hourly (sum consumption)
-hourly_df = df_bareilly.resample('H').agg({'consumption_kwh': 'sum'})
-hourly_df = hourly_df.asfreq('H')
+hourly_df = df_bareilly.resample('h').agg({'consumption_kwh': 'sum'})
+hourly_df = hourly_df.asfreq('h')
 
 print(f"⏰ Hourly data shape: {hourly_df.shape}")
 print(f"📅 Hourly range: {hourly_df.index.min()} to {hourly_df.index.max()}")
@@ -295,8 +297,8 @@ def load_and_preprocess_data(uploaded_filename):
         print(f"🔍 Using column '{consumption_col}' as consumption data")
     
     # Resample to hourly (sum consumption)
-    hourly_df = df_bareilly.resample('H').agg({consumption_col: 'sum'})
-    hourly_df = hourly_df.asfreq('H')
+    hourly_df = df_bareilly.resample('h').agg({consumption_col: 'sum'})
+    hourly_df = hourly_df.asfreq('h')
     
     print(f"📊 Hourly data shape: {hourly_df.shape}")
     print(f"📅 Hourly data range: {hourly_df.index.min()} to {hourly_df.index.max()}")
@@ -304,8 +306,8 @@ def load_and_preprocess_data(uploaded_filename):
     # Handle missing values
     missing_count = hourly_df[consumption_col].isna().sum()
     if missing_count > 0:
-        hourly_df[consumption_col] = hourly_df[consumption_col].fillna(method='ffill')
-        hourly_df[consumption_col] = hourly_df[consumption_col].fillna(method='bfill')
+        hourly_df[consumption_col] = hourly_df[consumption_col].ffill()
+        hourly_df[consumption_col] = hourly_df[consumption_col].bfill()
         print(f"✅ Filled {missing_count} missing values")
     
     # Cap outliers

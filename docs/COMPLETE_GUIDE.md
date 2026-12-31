@@ -5,9 +5,8 @@
 2. [Dataset Requirements](#dataset-requirements)
 3. [Local Setup & Testing](#local-setup--testing)
 4. [Google Colab Deployment](#google-colab-deployment)
-5. [GitHub Publishing](#github-publishing)
-6. [Project Use Cases](#project-use-cases)
-7. [Step-by-Step Execution](#step-by-step-execution)
+5. [Project Use Cases](#project-use-cases)
+6. [Step-by-Step Execution](#step-by-step-execution)
 
 ---
 
@@ -26,14 +25,13 @@ This project creates a **complete 24-hour electricity demand forecasting system*
 - ✅ **Professional visualizations**
 - ✅ **Comprehensive metrics** (MAE, WAPE, sMAPE)
 - ✅ **PDF reports** and **ZIP exports**
-- ✅ **Production-ready** code
 
 ---
 
 ## 📊 Dataset Requirements
 
 ### Option 1: Kaggle Dataset (Recommended)
-1. **Download from**: [Smart Meter Data: Mathura & Bareilly](https://www.kaggle.com/datasets/smart-meter-data-mathura-bareilly)
+1. **Download from**: [Smart Meter Data: Mathura & Bareilly](https://www.kaggle.com/datasets/jehanbhathena/smart-meter-data-mathura-and-bareilly)
 2. **File format**: CSV with columns:
    - `timestamp`: 3-minute intervals
    - `City`: "Bareilly" or "Mathura"
@@ -54,11 +52,7 @@ pip install pandas numpy scikit-learn matplotlib seaborn requests reportlab pytz
 
 ### Step 2: Download the Project
 ```bash
-# If you have the files locally
-cd C:\Users\adnan\OneDrive\Desktop\Forecast
-
-# Or clone from GitHub (after publishing)
-git clone https://github.com/yourusername/electricity-forecast-bareilly.git
+git clone https://github.com/adnanbasil10/electricity-forecast-bareilly.git
 cd electricity-forecast-bareilly
 ```
 
@@ -102,41 +96,6 @@ print('All packages working!')
 
 ---
 
-## 🐙 GitHub Publishing
-
-### Step 1: Create GitHub Repository
-1. **Go to GitHub**: https://github.com/new
-2. **Repository name**: `electricity-forecast-bareilly`
-3. **Description**: "24-Hour Electricity Demand Forecasting for Bareilly using Ridge Regression"
-4. **Make it Public** (for easy Colab access)
-
-### Step 2: Upload Files
-```bash
-# Initialize git repository
-git init
-
-# Add all files
-git add .
-
-# Commit changes
-git commit -m "Initial commit: Complete electricity demand forecasting system"
-
-# Connect to GitHub
-git remote add origin https://github.com/yourusername/electricity-forecast-bareilly.git
-
-# Push to GitHub
-git push -u origin main
-```
-
-### Step 3: Create README
-The project already includes a comprehensive README.md with:
-- Installation instructions
-- Usage examples
-- Project structure
-- Output descriptions
-
----
-
 ## 💼 Project Use Cases
 
 ### 1. **Utility Companies**
@@ -175,7 +134,7 @@ uploaded = files.upload()  # Upload your CSV file
 # 3. Data Processing
 df = pd.read_csv('your_data.csv')
 df_bareilly = df[df['City'] == 'Bareilly']
-hourly_df = df_bareilly.resample('H').sum()  # 3-min to hourly
+hourly_df = df_bareilly.resample('h').sum()  # 3-min to hourly
 ```
 
 ### Phase 2: Feature Engineering (2 minutes)
@@ -286,9 +245,8 @@ electricity-forecast-bareilly/
 ## 🎯 Expected Results
 
 ### Performance Metrics
-- **Ridge Regression MAE**: ~40-60 kWh (typical)
-- **Baseline MAE**: ~70-90 kWh (typical)
-- **Improvement**: 30-40% over baseline
+- Saved notebook run on the Kaggle data (31 Oct 2021): Ridge MAE 0.65 kWh, Seasonal Naive MAE 0.91 kWh
+- Values differ with the dataset and date range. See the evaluation notes in the main README.
 
 ### Output Files
 1. **`forecast_T_plus_24.csv`**: 24-hour predictions with timestamps
@@ -331,6 +289,6 @@ electricity-forecast-bareilly/
 
 ---
 
-**🎉 You now have a complete, production-ready electricity demand forecasting system!**
+**🎉 You now have a complete electricity demand forecasting system!**
 
 The notebook is fully functional and ready to use in Google Colab. Simply upload it, run the cells, and get professional forecasting results in minutes!
